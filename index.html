@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibration Toggle</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+        }
+        button {
+            padding: 20px 40px;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            background-color: #007bff;
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        button.vibrating {
+            background-color: #28a745;
+        }
+        #status {
+            margin-top: 20px;
+            font-size: 16px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>Phone Vibration Control</h1>
+    <button id="vibrateBtn">Start Vibration</button>
+    <div id="status">Click to start/stop vibration (works on mobile devices with vibration support)</div>
+
+    <script>
+        const btn = document.getElementById('vibrateBtn');
+        const status = document.getElementById('status');
+        let isVibrating = false;
+
+        // Check if vibration is supported
+        if (!('vibrate' in navigator)) {
+            status.textContent = 'Vibration not supported on this device/browser.';
+            btn.disabled = true;
+        }
+
+        btn.addEventListener('click', () => {
+            if (isVibrating) {
+                // Stop vibration
+                navigator.vibrate(0);
+                isVibrating = false;
+                btn.textContent = 'Start Vibration';
+                btn.classList.remove('vibrating');
+                status.textContent = 'Vibration stopped.';
+            } else {
+                // Start continuous vibration pattern (500ms on, 500ms off, repeat)
+                navigator.vibrate([500, 500]);
+                isVibrating = true;
+                btn.textContent = 'Stop Vibration';
+                btn.classList.add('vibrating');
+                status.textContent = 'Vibration started (pattern: 500ms on/off).';
+            }
+        });
+    </script>
+</body>
+</html>
